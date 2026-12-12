@@ -1,46 +1,33 @@
 # Fasal Doctor
 
-Fasal Doctor is a web application that helps farmers identify crop diseases and receive practical recommendations.
+Fasal Doctor is a crop-health prototype for Indian farmers. It lets you upload a crop photo, add notes about what you see, and get possible causes and next steps in your chosen language.
 
-## Features
-- Upload a crop image
-- Detect affected plant regions
-- View disease analysis results
-- Get treatment and prevention suggestions
-- Responsive interface for desktop and mobile
+## What it does
 
-## Tech Stack
-- React
-- TypeScript
-- Vite
-- Node.js
+- Checks crop photos and symptoms and displays suggested diagnoses, treatment, and prevention steps.
+- Offers a follow-up chat for questions about crop care.
+- Includes separate views for weather and market information.
 
-## Getting Started
-### Prerequisites
-- Node.js 18+
+Results are suggestions, not confirmed diagnoses. Check with a local agricultural expert before acting on treatment advice.
 
-### Installation
-```bash
-npm install
-```
+## Run locally
 
-### Run the project
-```bash
+Use Node.js 20 or newer.
+
+```sh
+git clone https://github.com/sumanroul47/Fasal-doctor.git
+cd Fasal-doctor
+npm ci
 npm run dev
 ```
 
-## Project Structure
-```
-src/
-components/
-public/
-```
+Open http://localhost:3000. Without a `GEMINI_API_KEY`, the diagnosis and chat endpoints return demo responses. To enable live responses, copy `.env.example` to `.env` and set `GEMINI_API_KEY` there. Do not commit your `.env` file.
 
-## Roadmap
-- Support more crops
-- Improve prediction accuracy
-- Add multilingual support
-- Offline mode
+## How it works
 
-## Author
-Suman Roul
+- `src/`: React and TypeScript interface, built with Vite.
+- `server.ts`: Express server for crop-photo analysis and crop-care chat. It uses Gemini when configured and demo responses when no key is set.
+- `npm run lint`: Type-check the project.
+- `npm run build`: Build the frontend and server.
+
+Maintainer: Suman Roul.
